@@ -1,24 +1,22 @@
-# REAL CITY RAM V2 — Android
+# REAL CITY DIAGNOSTICS
 
-Projeto Android nativo independente para visualização demonstrativa, treinamento de mira local e diagnóstico do próprio aplicativo.
+Aplicativo Android nativo para análise local de imagens e diagnóstico do dispositivo.
 
-## V2 implementado
-- Abas Visual, Aim, Player, Settings e Debug.
-- Visual: 2D Box, Corner Box, Skeleton, Name/Distance, Health Bar, Tracers, Highlight, filtro de equipe simulado e filtro de distância.
-- Aim Training: marcador assistido dentro do Canvas, FOV, Smoothness, distância, seleção de ponto (cabeça/peito/pernas) e Line of Sight simulada.
-- Player: dados de saúde, identificação e posição de NPCs fictícios.
-- Settings: vibração ao acertar, modo de baixo consumo e manter tela ativa.
-- Debug: heap Java/nativo, modelo, Android e ABI.
-- Preferências persistidas localmente.
+## O que existe nesta primeira versão
+- Interface escura adaptada para celular.
+- Seleção de imagens usando o seletor oficial do Android.
+- Pré-visualização e leitura da resolução da imagem.
+- Diagnóstico de versão Android, arquitetura, núcleos e memória.
+- Processamento local: imagens não são enviadas para servidores.
 
-## Limites
-Não se conecta ao Real City, não lê memória do jogo, não acessa dados de jogadores e não injeta código. Os NPCs, distâncias, obstáculos e pontos são gerados pelo app. A integração direta exigiria SDK/API oficial do jogo.
+## Limites desta versão
+O app não captura a tela de outros aplicativos, não cria janelas flutuantes, não lê memória de jogos, não identifica jogadores e não automatiza controles ou mira. A arquitetura pode receber módulos legítimos de análise de mídia e diagnóstico em versões futuras.
 
 ## Compilar
-1. Instale Android Studio e JDK 17 em um computador.
-2. Abra esta pasta no Android Studio.
-3. Aguarde a sincronização Gradle.
-4. Build > Build Bundle(s) / APK(s) > Build APK(s).
-5. Instale o APK em dispositivo Android compatível.
+Requer JDK 17 e Android SDK 35. Abra o projeto no Android Studio ou execute:
 
-Configuração: compileSdk 35, minSdk 23.
+```bash
+gradle assembleDebug
+```
+
+O APK de depuração será gerado em `app/build/outputs/apk/debug/app-debug.apk`.

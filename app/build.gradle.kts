@@ -3,20 +3,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.realcity.ram"
+    namespace = "com.crebejcon.ramdiagnostics"
     compileSdk = 35
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     defaultConfig {
-        applicationId = "com.realcity.ram"
+        applicationId = "com.crebejcon.ramdiagnostics"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
     }
 }
