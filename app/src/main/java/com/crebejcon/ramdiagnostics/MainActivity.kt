@@ -15,7 +15,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 
 class MainActivity : Activity() {
     private val bg = Color.rgb(12, 12, 18)
@@ -26,8 +25,10 @@ class MainActivity : Activity() {
     private lateinit var imageInfo: TextView
     private lateinit var deviceInfo: TextView
 
-    private val pickImage = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@registerForActivityResult
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != 41 || resultCode != RESULT_OK) return
+        val uri = data?.data ?: return
         try {
             contentResolver.openInputStream(uri)?.use { stream ->
                 val bitmap = BitmapFactory.decodeStream(stream)
@@ -35,7 +36,7 @@ class MainActivity : Activity() {
                     Toast.makeText(this, "Não foi possível abrir essa imagem.", Toast.LENGTH_SHORT).show()
                 } else {
                     imagePreview.setImageBitmap(bitmap)
-                    imageInfo.text = "Imagem carregada\nResolução: ${bitmap.width} × ${bitmap.height}\nFormato: imagem local"
+                    imageInfo.text = "Imagem carregada\\nResolução: ${bitmap.width} × ${bitmap.height}\\nFormato: imagem local"
                 }
             }
         } catch (e: Exception) {
@@ -75,7 +76,7 @@ class MainActivity : Activity() {
         content.addView(imagePreview, matchWrap())
         imageInfo = label("Nenhuma imagem selecionada.", 14, 0xFFE0DCEC.toInt())
         content.addView(imageInfo)
-        content.addView(actionButton("Selecionar imagem do aparelho") { pickImage.launch(arrayOf("image/*")) })
+        content.addView(actionButton("Selecionar imagem do aparelho") { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply { addCategory(Intent.CATEGORY_OPENABLE); type = "image/*" }, 41) })
         content.addView(label("A análise é feita apenas na imagem escolhida. O aplicativo não captura outros apps nem cria sobreposições.", 12, 0xFFAAA4B9.toInt()))
 
         content.addView(sectionTitle("DIAGNÓSTICO DO DISPOSITIVO"))
