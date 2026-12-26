@@ -20,3 +20,6 @@ gradle assembleDebug
 ```
 
 O APK de depuração será gerado em `app/build/outputs/apk/debug/app-debug.apk`.
+
+
+Build automatizado configurado pelo GitHub Actions.
